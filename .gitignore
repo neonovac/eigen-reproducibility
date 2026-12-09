@@ -1,0 +1,9 @@
+# Private working records must not be staged by default.
+/experiments/d3-g/PROVENANCE.md
+/internal/
+# Local environments and generated files
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*

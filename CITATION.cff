@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this repository and identify the exact experiment package and revision used."
+title: "EIGEN Project - Reproducibility"
+type: software
+authors:
+  - given-names: "Jean Philippe"
+    family-names: "Bouteille"
+    email: "contact@eigen-project.org"
+url: "https://eigen-project.org/"
+abstract: "Standalone materials for verification of selected EIGEN experimental results. Each package documents the scope and limitations of its reproducibility claims."

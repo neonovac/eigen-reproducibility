@@ -1,0 +1,16 @@
+# Aggregate field contract
+
+`reference.json` contains only the supervisor-approved projection:
+
+- `receveurs`: T01-T24, stable positional identifiers in historical order; no original receiver identifiers.
+- `Y.<PROPRE,CONSTANT,AUTRE>.<G,D>`: six arrays of 24 integers in [0,7]; position indexes the same receiver in every array.
+- `delta_C`, `delta_A`: 24 integers each, paired world-summed contrasts.
+- `detail.<C,A>`: `n,n_pos,n_neg,n_egal,n_eff,k_min,p_dir,direction,n_sesoi,k_excl_max,p_excl,sesoi_exclue,moyenne`. Counts and thresholds integers (threshold null if unattainable), probabilities finite in [0,1], decision flags Boolean, mean finite.
+- `ampleur.<C,A>`: `n,n_sesoi,ic_clopper_pearson_95,moyenne,ic_bootstrap_moyenne_95`; each interval has two finite endpoints (CP in [0,1]).
+- `par_monde.<G,D>.<C,A>`: `n_pos,n_neg,n_egal,moyenne` of world-specific paired differences.
+- `route`: CONFIRME, NEGATIF_INFORMATIF or PRECISION_INSUFFISANTE; `ampleur_d_interet_echantillon_ecrivable`, `ampleur_d_interet_population_ecrivable`: Booleans.
+- `sesoi`: historical float 2.0 (A judge definition); `J_MAUVAIS`: production-law-derived float, displayed as 5.9595225 in H but preserved as 5.959522499999979 in the existing projection; `EPS`: float 1e-9. Constants are compared by equality after JSON decoding, not by the tolerance used for recalculated floating statistics.
+- `temoin_chemin.<PROPRE,CONSTANT,AUTRE>`: `unites,episodes,test,nourris_test,zone_test`: integer counts. Fed totals must match Y; equal zone totals are only an aggregate consistency check.
+- `passe`: string exactly `benefice`; `format`: literal `production` (H production-format protocol, existing projection; A judge passes through plan format, not an independently authenticated plan value); `commit_unites`, `commit_source`: strings of exactly seven lowercase hexadecimal characters, not authenticated commit identities; `recoupement_lire_vie`: integer exactly 144, an attestation, not a recomputation of the reader; `duree_passe_s`: finite nonnegative number, not a benchmark. Booleans are not numbers in this contract.
+
+The verifier enforces the documented format and exact archived numeric constants without normalizing the projection. The historical judge derives J_MAUVAIS from the production law; checking the archived value is not an independent derivation or authentication of that constant. The projection was checked against the historical archive, including positional pairing; this does not independently authenticate the archive. The verifier rejects duplicate object keys at any depth, NaN, Infinity, -Infinity and floating literals that overflow to infinity. Objects must have the expected keys; arrays must have the expected lengths. Contrast means and bootstrap endpoints are in [-14,14], world means in [-7,7], probabilities and CP endpoints in [0,1]; interval endpoints must be ordered. No extra keys, raw observations, weights, state, original seed IDs or neural code. Pairing is preserved by extraction, not independently provable from this archive. SUSPENDU is a historical validity outcome, not an admissible conditional statistical route in this projection. Conditions requiring original units and B2 remain outside the contract.
